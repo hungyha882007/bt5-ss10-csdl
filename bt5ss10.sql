@@ -1,45 +1,40 @@
-create database hospital_db;
-use hospital_db;
+-- Chi nhánh miên Bắc
+CREATE TABLE Records_North (
+Record_ID INT PRIMARY KEY,
+Patient_Name VARCHAR(100),
+Diagnosis TEXT,
+Record_Date DATE
 
-create table records_north (
-    record_id int primary key,
-    patient_name varchar(100),
-    diagnosis text,
-    record_date date
 );
 
-create table records_south (
-    record_id int primary key,
-    patient_name varchar(100),
-    diagnosis text,
-    record_date date
+-- Chi nhánh miên Nam
+CREATE TABLE Records_South (
+Record_ID INT PRIMARY KEY,
+Patient_Name VARCHAR(100),
+Diagnosis TEXT,
+Record_Date DATE
+
 );
 
-insert into records_north 
-values 
-	(1, 'nguyen van a', 'flu', '2026-04-28');
-    
-insert into records_south 
-values 
-	(1, 'le thi b', 'cold', '2026-04-28');
+-- Chèn dữ liệu mầu (Gồm cả trường hợp trùng ID đề kiểm thử)
+INSERT INTO Records_North VALUES (1, 'Nguyen Van A' , 'Flu', '2026-04-28' );
+INSERT INTO Records_South VALUES (1, 'Le Thi B', 'Cold', '2026-04-28' );
 
-create view national_record_view 
-as select 
-    record_id,
-    patient_name,
-    diagnosis,
-    record_date,
-    'north' as branch_name
-from records_north
+CREATE VIEW National_Record_View AS
+SELECT 
+    Record_ID,
+    Patient_Name,
+    Diagnosis,
+    Record_Date,
+    'North' AS Branch_Name
+FROM Records_North
 
-union all
+UNION ALL
 
-select 
-    record_id,
-    patient_name,
-    diagnosis,
-    record_date,
-    'south' as branch_name
-from records_south;
-
-select * from national_record_view;
+SELECT 
+    Record_ID,
+    Patient_Name,
+    Diagnosis,
+    Record_Date,
+    'South' AS Branch_Name
+FROM Records_South;
